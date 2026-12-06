@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>PATHFit Group Reports Quiz</title>
+<meta name="description" content="A 150-question PATHFit study quiz covering physical activity, anatomy, fitness testing, home strength exercises, and exercise prescription.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PATHFit Quiz">
+<meta property="og:title" content="PATHFit Group Reports Quiz">
+<meta property="og:description" content="A 150-question PATHFit study quiz covering physical activity, anatomy, fitness testing, home strength exercises, and exercise prescription.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PATHFit Group Reports Quiz">
+<meta name="twitter:description" content="A 150-question PATHFit study quiz covering physical activity, anatomy, fitness testing, home strength exercises, and exercise prescription.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --u:8px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --bg:hsla(210,60%,97%,1);
+  --surface:hsla(225,50%,92%,1);
+  --paper:hsla(0,0%,100%,.78);
+  --accent:hsla(14,90%,76%,1);
+  --accent-soft:hsla(14,90%,76%,.28);
+  --ink:hsla(225,30%,22%,1);
+  --mute:hsla(225,14%,42%,1);
+  --line:hsla(225,30%,22%,.12);
+  --ok:hsla(145,50%,84%,1);
+  --bad:hsla(355,75%,88%,1);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(var(--u)*3);scroll-behavior:smooth;background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Nunito,system-ui,sans-serif}
+.page{max-width:calc(var(--u)*90);margin:0 auto;padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*8)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,7vw,40px)}
+h2{font-size:24px}
+.masthead{margin-bottom:calc(var(--u)*3);animation:rise .6s var(--ease) both}
+.masthead p{margin:var(--u) 0 0;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*17),1fr));gap:var(--u);margin-bottom:calc(var(--u)*3);animation:rise .6s var(--ease) .1s both}
+.tab{font:700 15px/1.25 Nunito,sans-serif;color:var(--ink);background:var(--surface);border:0;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*2);min-height:calc(var(--u)*7);cursor:pointer;text-align:left;transition:background .3s var(--ease),transform .3s var(--ease)}
+.tab small{display:block;font-weight:600;color:var(--mute)}
+.tab:hover{transform:translateY(calc(var(--u)*-.5))}
+.tab[aria-current="true"]{background:var(--accent)}
+.tab[aria-current="true"] small{color:var(--ink)}
+.summary{background:var(--surface);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3);margin-bottom:calc(var(--u)*3);animation:rise .5s var(--ease) both}
+.summary[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--u);margin:calc(var(--u)*2) 0}
+.stat{background:var(--paper);border-radius:calc(var(--u)*2);padding:calc(var(--u)*2) var(--u);text-align:center;font-weight:600;color:var(--mute)}
+.stat strong{display:block;font:700 32px/1.25 Fraunces,Georgia,serif;color:var(--ink)}
+.stat.ok{background:var(--ok)}
+.stat.bad{background:var(--bad)}
+.meter{height:calc(var(--u)*1.5);border-radius:99px;background:var(--paper);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1s var(--ease)}
+.verdict{margin:calc(var(--u)*2) 0 0;color:var(--mute)}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*2);flex-wrap:wrap;margin-bottom:calc(var(--u)*2)}
+.count{margin:0;color:var(--mute);font-weight:600}
+.count b{color:var(--ink)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*2)}
+.item{background:var(--surface);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3);animation:rise .5s var(--ease) both;animation-delay:calc(var(--i)*40ms)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{display:grid;grid-template-columns:calc(var(--u)*4) 1fr;gap:calc(var(--u)*2);align-items:start;float:left;width:100%;padding:0;margin-bottom:calc(var(--u)*2);font:700 19px/1.5 Fraunces,Georgia,serif}
+.num{display:grid;place-items:center;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:var(--paper);font:700 15px/1 Nunito,sans-serif}
+.choices{clear:both;display:grid;gap:var(--u)}
+.choice{position:relative;display:grid;grid-template-columns:calc(var(--u)*4) 1fr;gap:calc(var(--u)*2);align-items:center;min-height:calc(var(--u)*7);padding:var(--u) calc(var(--u)*2);background:var(--paper);border:2px solid transparent;border-radius:calc(var(--u)*2);cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.choice:hover{border-color:var(--accent);transform:translateX(calc(var(--u)*.5))}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.key{display:grid;place-items:center;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:var(--surface);font:700 15px/1 Nunito,sans-serif;transition:background .3s var(--ease)}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice:has(input:checked) .key{background:var(--accent)}
+.choice:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.choice.is-correct{background:var(--ok);border-color:hsla(145,45%,55%,1)}
+.choice.is-wrong{background:var(--bad);border-color:hsla(355,60%,65%,1)}
+.locked .choice{cursor:default;transform:none}
+.note{margin:calc(var(--u)*2) 0 0;font-weight:700}
+.note[hidden]{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-top:calc(var(--u)*3)}
+.btn{font:700 16px/1.5 Nunito,sans-serif;color:var(--ink);background:var(--accent);border:0;border-radius:99px;min-height:calc(var(--u)*6);padding:var(--u) calc(var(--u)*4);cursor:pointer;transition:transform .3s var(--ease),opacity .3s var(--ease),background .3s var(--ease)}
+.btn:hover:not(:disabled){transform:translateY(calc(var(--u)*-.5))}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.quiet{background:var(--surface)}
+footer{margin-top:calc(var(--u)*6);color:var(--mute);font-size:14px;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(calc(var(--u)*2))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <h1>PATHFit Group Reports Quiz</h1>
+    <p>Choose a part, answer all the questions, and then submit to see your score.</p>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Parts"></nav>
+  <main>
+    <section class="summary" id="summary" aria-live="polite" hidden></section>
+    <form id="quiz" novalidate></form>
+  </main>
+  <footer><p>Based on the PATHFit 1 group reports: Lessons 1, 2, 4, 6 and Group 3.</p></footer>
+</div>
+<script>
+const lessons = [{"name": "Lesson 1", "title": "Physical Activity and Exercise", "q": [["Which best describes physical activity?", "Any movement of the body that requires energy", "A planned workout done only at a gym", "Resting to recover after exercise", "Playing only competitive sports"], ["How is exercise different from general physical activity?", "It is planned and intentional, done to improve or maintain fitness and health", "It is any movement, planned or not", "It is done only to lose weight", "It is done only by athletes"], ["Wellness means taking care of which of the following?", "Your body, mind, emotions, and relationships", "Your body only", "Your grades only", "Your appearance only"], ["How many dimensions of wellness are discussed in the lesson?", "Eight", "Five", "Six", "Ten"], ["Which dimension is about maintaining healthy relationships and contributing to your community?", "Social", "Spiritual", "Intellectual", "Occupational"], ["Which dimension involves finding purpose, value, and meaning in life, with or without organized religion?", "Spiritual", "Emotional", "Financial", "Environmental"], ["Which dimension involves lifelong learning, reading, and problem-solving?", "Intellectual", "Physical", "Social", "Financial"], ["Which dimension involves spending time in safe, clean, and organized spaces?", "Environmental", "Occupational", "Emotional", "Spiritual"], ["Which dimension involves budgeting, saving, and managing debt?", "Financial", "Occupational", "Social", "Physical"], ["Which dimension focuses on work-life balance and finding satisfaction in work or academic pursuits?", "Occupational", "Intellectual", "Environmental", "Emotional"], ["What is the role of the immune system?", "It protects the body from infection and disease", "It produces movement", "It digests food", "It stores minerals"], ["Which of these supports a healthy immune system?", "Getting enough sleep", "Smoking", "Too much alcohol", "Skipping physical activity"], ["According to the lesson, obesity is defined as a BMI of what?", "30 or more", "25 or more", "18.5 or less", "40 only"], ["What does a healthy diet provide?", "The nutrients and energy the body needs to grow, develop, and function", "Only calories for weight loss", "Only vitamins", "Only protein"], ["What is the purpose of practicing portion control?", "To prevent overeating while still getting enough nutrients", "To skip meals", "To eat only one food group", "To eat faster"], ["Which food group is highlighted as helping build and repair muscles?", "Protein-rich foods such as eggs, fish, and beans", "Sweets", "Soft drinks", "Fried snacks"], ["What does staying active mainly mean, according to the lesson?", "Making physical movement a regular habit in daily life", "Becoming a professional athlete", "Spending hours at the gym every day", "Avoiding all screens"], ["How should students handle screen time?", "Balance it with regular physical breaks and active movement", "Avoid technology completely", "Increase it after school", "Use it only while exercising"], ["Why should you choose physical activities you enjoy?", "It makes it easier to stay active consistently over the long term", "It burns the most calories", "It removes the need to rest", "It is required by the school"], ["Which dimension involves appreciating the feelings of others and managing your own emotions constructively?", "Emotional", "Physical", "Financial", "Environmental"], ["Which dimension involves making informed decisions about physical activity, nutrition, and sleep?", "Physical", "Spiritual", "Occupational", "Social"], ["Over time, what can excessive alcohol use do to the immune system?", "Weaken it", "Strengthen it", "Have no effect", "Replace it"], ["How can smoking affect the body?", "It makes the body less successful at fighting disease", "It improves immunity", "It builds muscle", "It lowers BMI"], ["Why is it important to drink enough water?", "It keeps the body hydrated and supports digestion and nutrient absorption", "It replaces the need for food", "It increases appetite", "It removes the need for sleep"], ["According to the lesson, regular physical activity helps you do what?", "Feel better, sleep better, and reduce anxiety", "Avoid all illness", "Stop eating", "Skip rest days"]]}, {"name": "Lesson 2", "title": "Introduction to Anatomy", "q": [["The word anatomy comes from Greek roots meaning what?", "Cutting", "Bone", "Movement", "Body"], ["What is the anatomical position?", "Standing erect, arms at the sides, with face, palms, and feet facing forward", "Lying face down with arms overhead", "Standing with arms crossed", "Sitting with palms facing backward"], ["Which term means closer to the attached base of a limb?", "Proximal", "Distal", "Superficial", "Lateral"], ["Which term means toward the midline?", "Medial", "Lateral", "Deep", "Distal"], ["Which body region term refers to the armpit?", "Axillary", "Brachial", "Deltoid", "Antecubital"], ["Which system uses glands that release hormones for long-term regulation?", "Endocrine", "Nervous", "Urinary", "Respiratory"], ["How many of the adult bones are in the axial skeleton?", "80", "126", "206", "40"], ["Which bone shape is the femur?", "Long", "Short", "Flat", "Irregular"], ["Which bones are short bones?", "Carpals and tarsals", "Ribs and sternum", "Vertebrae", "Patella"], ["Which bones are the small, jigsaw-like Wormian bones?", "Sutural bones", "Sesamoid bones", "Irregular bones", "Short bones"], ["Which ossification starts from a hyaline cartilage model?", "Endochondral ossification", "Intramembranous ossification", "Sutural ossification", "Direct ossification"], ["Which cells break down and remove old bone?", "Osteoclasts", "Osteoblasts", "Osteocytes", "Myocytes"], ["Which muscle type is found only in the heart and is involuntary?", "Cardiac muscle", "Skeletal muscle", "Smooth muscle", "Axial muscle"], ["Which muscle type is voluntary and attached to bones?", "Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Visceral muscle"], ["Which chemical is released at the neuromuscular junction to signal contraction?", "Acetylcholine", "Calcium", "Glycogen", "Hyaluronan"], ["About what percentage of skeletal muscles are axial muscles?", "About 60%", "About 40%", "About 20%", "About 80%"], ["Which muscle works as the antagonist of the biceps brachii during elbow flexion?", "Triceps brachii", "Brachialis", "Deltoid", "Trapezius"], ["Which joint class allows free movement?", "Diarthrosis", "Synarthrosis", "Amphiarthrosis", "Synostosis"], ["Which joint is an example of a symphysis?", "Pubic symphysis", "Skull suture", "Tooth in its socket", "Shoulder"], ["What does the synovial fluid do?", "Lubricates the joint", "Produces blood cells", "Stores calcium", "Connects muscle to bone"], ["Moving a body part away from the midline is called what?", "Abduction", "Adduction", "Flexion", "Circumduction"], ["Which movement traces a circle with a limb without rotating it?", "Circumduction", "Rotation", "Gliding", "Opposition"], ["Which special movement turns the sole of the foot inward?", "Inversion", "Eversion", "Dorsiflexion", "Plantar flexion"], ["Which movement is shrugging the shoulders?", "Elevation", "Depression", "Protraction", "Retraction"], ["Which forearm movement turns the palm facing backward or down?", "Pronation", "Supination", "Opposition", "Retraction"]]}, {"name": "Lesson 3", "title": "Exercise Prescription", "q": [["What is an exercise prescription?", "A personalized fitness regimen based on health status, goals, capabilities, and preferences", "A fixed routine for everyone", "A list of foods to avoid", "A sports schedule"], ["What is the primary purpose of exercise prescription?", "To enhance physical fitness and overall health while minimizing risk of injury", "To replace all medical treatment", "To increase body weight", "To train only athletes"], ["Which are the three phases of an exercise program?", "Warm-up, workout, and cool-down", "Warm-up, rest, and stretch", "Workout, rest, and sleep", "Stretching, running, and walking"], ["What is the purpose of the warm-up?", "To slowly raise the heart rate and increase blood flow to the muscles", "To burn the most calories", "To return the heart rate to normal", "To build maximum strength"], ["What is the purpose of the cool-down?", "To let heart rate and blood pressure return safely to resting levels", "To increase the heart rate", "To build endurance", "To start the main workout"], ["How long should the warm-up and the cool-down each last?", "5 to 10 minutes", "1 to 2 minutes", "30 minutes", "1 hour"], ["Which principle means doing more than normal to improve fitness?", "Overload", "Reversibility", "Specificity", "Individuality"], ["Which principle says overload should be increased gradually rather than in major bursts?", "Progression", "Overload", "Reversibility", "Rest and recovery"], ["Which principle says specific exercises must be done to develop certain body parts or fitness components?", "Specificity", "Individuality", "Overload", "Progression"], ["Which principle is summed up as: if you don't use it, you will lose it?", "Reversibility", "Progression", "Overload", "Specificity"], ["Which principle gives the body time to adapt and recover after overload?", "Rest and recovery", "Overload", "Specificity", "Reversibility"], ["Which principle says the effects of exercise differ from one person to another?", "Individuality", "Specificity", "Progression", "Overload"], ["What does FITT stand for?", "Frequency, Intensity, Time, Type", "Fitness, Intensity, Training, Time", "Frequency, Interval, Training, Type", "Force, Intensity, Time, Tempo"], ["In FITT, what does Frequency mean?", "How often you exercise", "How hard you exercise", "How long each session lasts", "What kind of exercise you do"], ["How is maximum heart rate calculated in the lesson?", "220 minus your age", "200 minus your age", "220 plus your age", "180 minus your age"], ["What target zone of maximum heart rate is where fitness usually increases?", "60% to 80%", "20% to 40%", "40% to 50%", "90% to 100%"], ["For an 18-year-old, what is the maximum heart rate?", "202 beats per minute", "220 beats per minute", "182 beats per minute", "238 beats per minute"], ["For the Time in FITT, how long should you keep your pulse at 60% to 80% of maximum?", "20 minutes", "5 minutes", "1 hour", "2 minutes"], ["Is warming up included in the 20 minutes of training time?", "No, it is not included", "Yes, it is included", "Only for beginners", "Only on rest days"], ["Which phase is the core part of the session where you build strength and endurance and burn calories?", "Workout", "Warm-up", "Cool-down", "Rest"], ["Which is the correct SMART goals list?", "Specific, Measurable, Attainable, Realistic, Time-bound", "Simple, Measurable, Active, Realistic, Timely", "Specific, Moderate, Attainable, Regular, Time-bound", "Strong, Measurable, Active, Real, Tough"], ["What do the V and P in FITT-VP stand for?", "Volume and Progression", "Velocity and Power", "Variety and Pace", "Vitality and Practice"], ["Which is considered the gold standard for exercise prescriptions?", "Moderate-level aerobic exercise", "High-intensity weightlifting only", "Complete rest", "Stretching only"], ["Aside from exercise, what else is usually recommended in an exercise prescription?", "Stopping smoking and eating a healthier diet", "Eating more sweets", "Sleeping less", "Avoiding fruits and vegetables"], ["What does the A in SMART goals stand for?", "Attainable", "Active", "Accurate", "Athletic"]]}, {"name": "Lesson 4", "title": "Physical Fitness and Self-Testing", "q": [["Into which three classifications is physical fitness divided?", "Health-related, skill-related, and physiological", "Cardio, strength, and speed", "Basic, advanced, and elite", "Physical, mental, and social"], ["How many health-related fitness components does the lesson list?", "Five", "Three", "Four", "Seven"], ["Which component is the ability of a muscle to continue performing without fatigue?", "Muscular endurance", "Muscular strength", "Cardiorespiratory fitness", "Flexibility"], ["Which component is the relative amounts of muscle, fat, bone, and other vital body parts?", "Body composition", "Flexibility", "Muscular endurance", "Cardiorespiratory fitness"], ["According to the Institute of Medicine (2012), low health-related fitness is associated with what?", "Cardiovascular diseases and diabetes", "Better school performance", "Lower body weight", "Faster aging only"], ["Which is a benefit of physical fitness assessment?", "It provides a database for developing exercise programs for each individual", "It replaces the need for exercise", "It diagnoses diseases", "It decides who may join a sport"], ["Who signs the PAR-Q & You?", "The student and parent/guardian", "The teacher only", "The doctor only", "The principal"], ["Why should you strictly follow the procedure of each test?", "To ensure reliable results", "To finish the test faster", "To lower your score", "To avoid the teacher"], ["Which test is used for cardiorespiratory fitness?", "3-Minute Step Test", "Modified Sit-and-Reach", "Flexed-Arm Support", "Body Mass Index"], ["Which tests are used for muscular strength and endurance?", "Flexed-Arm Support / Curl-Up", "Zipper Test", "Trunk Rotation Test", "Body Mass Index"], ["Which is NOT a main anthropometric measurement?", "Heart rate", "Height", "Weight", "Skinfold thickness"], ["A BMI below 18.5 is classified as what?", "Underweight", "Acceptable", "Overweight", "Obesity I"], ["A BMI of 22.0–24.99 has what disease risk?", "Very low", "Low", "Increased", "High"], ["A BMI of 35.0–39.99 is classified as what?", "Obesity II", "Obesity I", "Obesity III", "Overweight"], ["A person weighs 63.6 kg and is 1.65 m tall. About what is the BMI?", "23.4", "21.0", "26.5", "38.5"], ["In the BMI steps, how do you convert height in inches to meters?", "Multiply by 0.0254", "Divide by 0.0254", "Multiply by 2.2", "Divide by 2.2"], ["How many times do you reach in the Modified Sit-and-Reach, and how long is the third reach held?", "Three times; hold the third for 2 seconds", "Once; hold for 10 seconds", "Five times; hold the last for 5 seconds", "Two times; no hold"], ["In the Zipper Test, a gap between the fingertips is scored how?", "Negative (–)", "Positive (+)", "Zero (0)", "Not scored"], ["What does the 3-Minute Step Test measure?", "Aerobic fitness, or VO2max", "Shoulder flexibility", "Abdominal endurance", "Body fat"], ["What cadence is used for men in the 3-Minute Step Test?", "96 beats per minute", "88 beats per minute", "60 beats per minute", "120 beats per minute"], ["After the step test, heart rate is counted for how long, and then multiplied by what?", "15 seconds, multiplied by 4", "30 seconds, multiplied by 2", "60 seconds, multiplied by 1", "10 seconds, multiplied by 6"], ["The Flexed-Arm Support test mainly measures which body area?", "Upper body, including the arms, shoulders, and chest", "Abdominal muscles", "Legs", "Back flexibility"], ["What is the maximum hold time in the Flexed-Arm Support test?", "Up to 35 seconds", "Up to 10 seconds", "Up to 60 seconds", "Up to 2 minutes"], ["What does the Curl-Up test measure?", "Muscular strength and endurance of the abdominal muscles", "Shoulder flexibility", "Aerobic capacity", "Body composition"], ["How far apart are the tape marks in the Curl-Up test?", "4½ inches", "9 inches", "12 inches", "2 inches"]]}, {"name": "Lesson 5", "title": "Fundamental Movement Patterns", "q": [["How many core types of fundamental movement patterns are there?", "Seven", "Three", "Five", "Nine"], ["Fundamental movement patterns are also called what?", "Foundational or natural movements and specific fitness sets", "Advanced sports skills", "Isolation exercises", "Machine exercises"], ["Which body parts do fundamental movement patterns involve?", "Head, arms, hands, legs, and feet", "Legs only", "Arms only", "Head only"], ["Which core type is walking, jogging, or sprinting using lunging, pulling, and twisting motions to move forward?", "Gait", "Squat", "Lunge", "Bend"], ["In which core type do both feet remain positioned while the knees bend to lower the body?", "Squat", "Lunge", "Gait", "Twist"], ["In which core type does one leg step forward and bend while the other stays static?", "Lunge", "Squat", "Gait", "Pull"], ["Which core type is when a weight is pulled toward the body, or the body is pulled toward an object?", "Pull", "Push", "Bend", "Twist"], ["Which core type is when a weight is pushed away from the body, or the body is pushed away from the ground?", "Push", "Pull", "Squat", "Gait"], ["Which core type is when the torso bends by hinging at the hips?", "Bend", "Twist", "Squat", "Lunge"], ["Which core type has two types: rotational and anti-rotational?", "Twist", "Bend", "Push", "Gait"], ["What is rotational twisting?", "The torso actively rotates", "The torso resists rotation", "The hips hinge forward", "One leg steps forward"], ["What is anti-rotational twisting?", "The torso resists rotation", "The torso actively rotates", "The knees bend to lower the body", "A weight is pulled toward the body"], ["What are the two categories of fundamental movement patterns?", "Locomotor and non-locomotor", "Push and pull", "Gait and squat", "Static and dynamic"], ["Which of these is a locomotor movement?", "Skipping", "Bending", "Stretching", "Balancing"], ["Which of these is a locomotor movement?", "Leaping", "Curling", "Swinging", "Twisting"], ["What are non-locomotor movements?", "Movements that stay in one stationary spot without traveling but use the available space", "Movements that travel across a room", "Movements that need equipment", "Movements done only by athletes"], ["Which of these is a non-locomotor movement?", "Balancing", "Hopping", "Jogging", "Walking"], ["Which of these is a non-locomotor movement?", "Swinging", "Running", "Skipping", "Leaping"], ["Which is a benefit of locomotor movements?", "Improve cardiovascular health and endurance", "Reduce the need for warm-up", "Replace stretching", "Reduce balance"], ["Which is also a benefit of locomotor movements?", "Help maintain a healthy weight", "Weaken the bones", "Reduce energy levels", "Limit coordination"], ["Which is a benefit of non-locomotor movements?", "Improve flexibility and range of motion", "Increase running speed only", "Replace cardio", "Lower heart rate permanently"], ["Which is another benefit of non-locomotor movements?", "Strengthen core and stabilizing muscles", "Reduce coordination", "Increase injury risk", "Replace locomotor movements"], ["Non-locomotor movements promote what?", "Proper posture and body awareness", "Faster sprinting", "Heavier lifting", "Longer sleeping"], ["Non-locomotor movements help reduce the risk of what?", "Injury during physical activities", "Studying", "Hydration", "Resting"], ["According to the conclusion, how do locomotor and non-locomotor movements work?", "Together, to help us move efficiently, maintain balance, and stay physically healthy", "Separately, never together", "Only for athletes", "Only during sports class"]]}, {"name": "Lesson 6", "title": "Basic Strength and Home Exercises", "q": [["What is the main purpose of warming up before exercise?", "To prepare your body for physical activity", "To make yourself tired", "To lose weight immediately", "To increase sleeping time"], ["Which is a health benefit of muscle fitness exercise?", "It helps burn calories and improves body composition", "It reduces the need for sleep", "It weakens bones", "It lowers balance and stability"], ["Which is another benefit of muscle fitness exercise?", "It boosts mood and energy level and promotes healthy sleep", "It increases back pain", "It removes the need for rest", "It decreases flexibility"], ["What should you do to avoid locking your joints during strength exercises?", "Keep your knees and elbows slightly bent", "Straighten them completely", "Hold your breath", "Lift as heavy as possible"], ["How long should muscles be allowed to recover to avoid overtraining?", "At least 48 hours", "At least 2 hours", "At least 10 minutes", "No recovery is needed"], ["After an illness, what should you do before returning to strength training?", "Take a 1–2 day break, then restart with light weights", "Start immediately with heavy weights", "Rest for a month", "Train twice as hard"], ["What should you do if you feel dizzy, out of breath, or have joint pain while exercising?", "Reduce the intensity", "Increase the intensity", "Hold your breath", "Ignore it"], ["The core muscles include the muscles around which areas?", "Abdomen, back, and pelvis", "Chest and arms", "Thighs and legs", "Neck and shoulders"], ["Which exercise targets the abdominal muscles and lower back?", "Plank", "Wall push-ups", "Arm circles", "Lunges"], ["Which exercise targets mainly the rectus abdominis?", "Crunches", "Squats", "Arm circles", "Wall push-ups"], ["Which exercise mainly targets the deltoids and improves shoulder movement?", "Arm circles", "Plank", "Lunges", "Crunches"], ["Which exercise targets the quadriceps, hamstrings, and glutes?", "Squats", "Arm circles", "Plank", "Crunches"], ["Which exercise also improves balance and coordination while building lower body strength?", "Lunges", "Crunches", "Arm circles", "Wall push-ups"], ["In a plank, where do you place your elbows?", "On the floor", "Behind your head", "On your knees", "On a wall"], ["In a crunch, where are your hands placed?", "Behind your head", "On your knees", "Straight over your chest on the floor", "On your hips"], ["How do you position your feet for a squat?", "Shoulder-width apart", "Together", "One foot far in front", "On tiptoes only"], ["Which equipment is used for agility and speed training?", "Cones", "Dumbbells", "Exercise mats", "Resistance bands"], ["Which equipment is used for cardio and endurance?", "Jump ropes", "Exercise mats", "Dumbbells", "Cones"], ["What is a method of training?", "A system or set of techniques for improving ability in specific areas of fitness", "A single exercise", "A diet plan", "A type of equipment"], ["Why should training match your fitness goal?", "So training improves the ability you want to develop", "So you can skip safety guidelines", "So you can finish exercising immediately", "So you can avoid physical activity"], ["Which training method develops muscle power and speed but puts stress on muscles?", "Plyometric training", "Continuous training", "Circuit training", "Weight training"], ["Which training method is varied and easily adapted but needs time and equipment?", "Circuit training", "Fartlek training", "Continuous training", "Plyometric training"], ["Which safety method applies to weight training?", "Proper equipment and a spotter", "Proper footwear only", "Avoid overtraining only", "No safety is needed"], ["Which activity is suggested for a quick home workout while waiting for the kettle to boil?", "Squats", "Plank for ten minutes", "Heavy weightlifting", "Sprinting outdoors"], ["For beginners, what is the suggested 10-minute routine?", "10 squats, 10 wall or knee push-ups, and 30 seconds of dancing or marching", "100 push-ups", "A 5-kilometer run", "Heavy weightlifting"]]}];
+
+const letters = ["A", "B", "C", "D"];
+const tabs = document.getElementById("tabs");
+const summary = document.getElementById("summary");
+const form = document.getElementById("quiz");
+let current = 0;
+let items = [];
+
+const shuffle = (list) => {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+
+const sentence = (text) => (/[.?!]$/.test(text) ? text : text + ".");
+
+const renderTabs = () => {
+  tabs.innerHTML = lessons
+    .map((l, k) => `<button type="button" class="tab" data-k="${k}" aria-current="${k === current}">${l.name}<small>${l.title}</small></button>`)
+    .join("");
+};
+
+const renderQuiz = () => {
+  items = lessons[current].q.map(([q, a, ...wrong]) => ({ q, a, options: shuffle([a, ...wrong]) }));
+  summary.hidden = true;
+  form.classList.remove("locked");
+  form.innerHTML = `
+    <div class="heading">
+      <h2>${lessons[current].name}: ${lessons[current].title}</h2>
+      <p class="count">Answered <b id="count">0</b> of ${items.length}</p>
+    </div>
+    <ol>
+      ${items.map((it, n) => `
+        <li class="item" style="--i:${n}">
+          <fieldset>
+            <legend><span class="num">${n + 1}</span><span>${it.q}</span></legend>
+            <div class="choices">
+              ${it.options.map((o, j) => `
+                <label class="choice">
+                  <input type="radio" name="q${n}" value="${j}">
+                  <span class="key">${letters[j]}</span>
+                  <span>${sentence(o)}</span>
+                </label>`).join("")}
+            </div>
+            <p class="note" hidden></p>
+          </fieldset>
+        </li>`).join("")}
+    </ol>
+    <div class="actions">
+      <button type="submit" class="btn" id="submit" disabled>Submit answers</button>
+      <button type="button" class="btn quiet" id="clear">Clear answers</button>
+    </div>`;
+};
+
+const selectLesson = (k) => {
+  current = k;
+  renderTabs();
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+tabs.addEventListener("click", (e) => {
+  const button = e.target.closest(".tab");
+  if (button) selectLesson(Number(button.dataset.k));
+});
+
+form.addEventListener("change", () => {
+  const answered = items.filter((_, n) => form.elements["q" + n].value !== "").length;
+  document.getElementById("count").textContent = answered;
+  document.getElementById("submit").disabled = answered < items.length;
+});
+
+form.addEventListener("click", (e) => {
+  if (e.target.id === "clear") renderQuiz();
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  let right = 0;
+  items.forEach((it, n) => {
+    const fieldset = form.querySelectorAll("fieldset")[n];
+    const labels = fieldset.querySelectorAll(".choice");
+    const correct = it.options.indexOf(it.a);
+    const chosen = Number(form.elements["q" + n].value);
+    labels[correct].classList.add("is-correct");
+    if (chosen === correct) {
+      right++;
+    } else {
+      labels[chosen].classList.add("is-wrong");
+    }
+    fieldset.querySelectorAll("input").forEach((input) => (input.disabled = true));
+    const note = fieldset.querySelector(".note");
+    note.textContent = chosen === correct ? "Correct." : `Incorrect. The correct answer is ${letters[correct]}.`;
+    note.hidden = false;
+  });
+  form.classList.add("locked");
+  document.getElementById("submit").disabled = true;
+  const total = items.length;
+  const percent = Math.round((right / total) * 100);
+  const verdict = percent === 100 ? "Perfect score. Outstanding work!" : percent >= 80 ? "Great job! You are almost there." : percent >= 60 ? "Good effort. Review the items marked incorrect." : "Keep studying. Review the reading and try again.";
+  summary.innerHTML = `
+    <h2>${lessons[current].name} Results</h2>
+    <div class="stats">
+      <div class="stat ok"><strong>${right}</strong>Correct</div>
+      <div class="stat bad"><strong>${total - right}</strong>Wrong</div>
+      <div class="stat"><strong>${percent}%</strong>Score</div>
+    </div>
+    <div class="meter" role="img" aria-label="Score: ${percent} percent"><i id="meter"></i></div>
+    <p class="verdict">${verdict}</p>
+    <div class="actions"><button type="button" class="btn" id="retake">Retake this part</button></div>`;
+  summary.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => (document.getElementById("meter").style.width = percent + "%")));
+  summary.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+summary.addEventListener("click", (e) => {
+  if (e.target.id === "retake") {
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+renderTabs();
+renderQuiz();
+</script>
+</body>
+</html>
